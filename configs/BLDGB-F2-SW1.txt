@@ -1,0 +1,42 @@
+! BLDGB-F2-SW1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname BLDGB-F2-SW1
+!
+vlan 210
+ name ENGINEERING
+vlan 220
+ name MATH-SCI
+vlan 910
+ name CAMPUS-WIRELESS
+vlan 999
+ name MANAGEMENT
+!
+interface FastEthernet0/1
+ description AP-B-F2-01
+ switchport mode access
+ switchport access vlan 910
+!
+interface range FastEthernet0/2 - 5
+ description Math and Science classroom lecture PCs
+ switchport mode access
+ switchport access vlan 220
+ spanning-tree portfast
+!
+interface range FastEthernet0/6 - 17
+ description Engineering offices 1-6 (workstation + printer)
+ switchport mode access
+ switchport access vlan 210
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description Uplink to BLDGB-DIST1
+ switchport mode trunk
+!
+interface Vlan999
+ ip address 10.50.2.107 255.255.255.224
+!
+ip default-gateway 10.50.2.97
+!
+end

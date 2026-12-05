@@ -1,0 +1,62 @@
+! BLDGB-DIST1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname BLDGB-DIST1
+ip routing
+!
+vlan 210
+ name ENGINEERING
+vlan 220
+ name MATH-SCI
+vlan 802
+ name TRANSIT-BLDGB
+vlan 910
+ name CAMPUS-WIRELESS
+vlan 999
+ name MANAGEMENT
+!
+interface FastEthernet0/24
+ description Trunk to CORE-SW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 802,910,999
+!
+interface range FastEthernet0/1 - 3
+ description Trunks to floor switches
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 210,220,910,999
+!
+interface Vlan210
+ description ENGINEERING gateway
+ ip address 10.50.1.65 255.255.255.192
+ ip helper-address 10.50.2.145
+!
+interface Vlan220
+ description MATH-SCI gateway
+ ip address 10.50.1.225 255.255.255.224
+ ip helper-address 10.50.2.145
+!
+interface Vlan802
+ ip address 10.50.2.146 255.255.255.252
+!
+interface Vlan999
+ ip address 10.50.2.105 255.255.255.224
+!
+router ospf 1
+ router-id 3.3.3.3
+ network 10.50.2.144 0.0.0.3 area 0
+ network 10.50.1.64 0.0.0.63 area 0
+ network 10.50.1.224 0.0.0.31 area 0
+ passive-interface default
+ no passive-interface Vlan802
+!
+access-list 10 remark VTY access: management VLAN and Administration only
+access-list 10 permit 10.50.2.96 0.0.0.31
+access-list 10 permit 10.50.1.160 0.0.0.31
+!
+line vty 0 15
+ access-class 10 in
+!
+end

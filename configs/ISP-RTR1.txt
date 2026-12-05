@@ -1,0 +1,17 @@
+! ISP-RTR1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname ISP-RTR1
+!
+interface GigabitEthernet0/0
+ description To campus (via IDS-IPS1)
+ ip address 203.0.113.1 255.255.255.248
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Simulated Internet LAN
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+!
+end

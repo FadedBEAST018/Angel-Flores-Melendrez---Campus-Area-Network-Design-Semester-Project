@@ -1,0 +1,43 @@
+! BLDGA-F1-SW2
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname BLDGA-F1-SW2
+!
+vlan 110
+ name COMP-SCI
+vlan 120
+ name BUSINESS
+vlan 140
+ name IT-SANDBOX
+vlan 999
+ name MANAGEMENT
+!
+interface range FastEthernet0/1 - 10
+ description Computer Lab B (IT Sandbox)
+ switchport mode access
+ switchport access vlan 140
+ spanning-tree portfast
+!
+interface range FastEthernet0/11 - 15
+ description CS classroom lecture PCs
+ switchport mode access
+ switchport access vlan 110
+ spanning-tree portfast
+!
+interface range FastEthernet0/16 - 20
+ description Business classroom lecture PCs
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description Uplink to BLDGA-DIST1
+ switchport mode trunk
+!
+interface Vlan999
+ ip address 10.50.2.102 255.255.255.224
+!
+ip default-gateway 10.50.2.97
+!
+end

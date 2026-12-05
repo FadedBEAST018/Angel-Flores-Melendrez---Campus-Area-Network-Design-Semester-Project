@@ -1,0 +1,65 @@
+! CAMPUS-FW1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname CAMPUS-FW1
+!
+interface Ethernet0/0
+ description Outside, to IDS-IPS1 / ISP-RTR1
+ switchport access vlan 2
+ no shutdown
+!
+interface Ethernet0/1
+ description Inside, to CORE-SW1 Fa0/24
+ switchport access vlan 1
+ no shutdown
+!
+interface Ethernet0/2
+ description DMZ, to DMZ-SW1
+ switchport access vlan 3
+ no shutdown
+!
+interface Vlan1
+ nameif inside
+ security-level 100
+ ip address 10.50.2.138 255.255.255.252
+!
+interface Vlan2
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.248
+!
+interface Vlan3
+ no forward interface Vlan1
+ nameif dmz
+ security-level 50
+ ip address 10.50.2.129 255.255.255.248
+!
+object network CAMPUS_INTERNAL
+ subnet 10.50.0.0 255.255.252.0
+ nat (inside,outside) dynamic interface
+!
+object network WEB-DMZ1
+ host 10.50.2.130
+ nat (dmz,outside) static 203.0.113.3
+!
+route inside 10.50.0.0 255.255.0.0 10.50.2.137 1
+route outside 0.0.0.0 0.0.0.0 203.0.113.1 1
+!
+access-list OUTSIDE_IN extended permit tcp any host 10.50.2.130 eq www
+! Let replies to pings that campus hosts started come back in.
+! These do not allow the Internet to start a ping into the campus.
+access-list OUTSIDE_IN extended permit icmp any any echo-reply
+access-list OUTSIDE_IN extended permit icmp any any unreachable
+access-group OUTSIDE_IN in interface outside
+!
+class-map inspection_default
+ match default-inspection-traffic
+!
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+!
+service-policy global_policy global
+!
+end

@@ -1,0 +1,37 @@
+! SRV-SW1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname SRV-SW1
+!
+vlan 900
+ name SERVERS
+vlan 999
+ name MANAGEMENT
+!
+interface range FastEthernet0/1 - 9
+ description Server room servers
+ switchport mode access
+ switchport access vlan 900
+!
+interface FastEthernet0/10
+ description KMS-ADMIN1
+ switchport mode access
+ switchport access vlan 999
+!
+interface FastEthernet0/11
+ description UPS1 network management card
+ switchport mode access
+ switchport access vlan 999
+!
+interface GigabitEthernet0/1
+ description Trunk to CORE-SW1
+ switchport mode trunk
+ switchport trunk allowed vlan 900,999
+!
+interface Vlan999
+ ip address 10.50.2.99 255.255.255.224
+!
+ip default-gateway 10.50.2.97
+!
+end

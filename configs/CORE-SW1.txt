@@ -1,0 +1,142 @@
+! CORE-SW1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname CORE-SW1
+ip routing
+!
+ip dhcp excluded-address 10.50.0.1 10.50.0.20
+ip dhcp excluded-address 10.50.1.1 10.50.1.10
+ip dhcp excluded-address 10.50.1.65 10.50.1.74
+ip dhcp excluded-address 10.50.1.129 10.50.1.134
+ip dhcp excluded-address 10.50.1.161 10.50.1.166
+ip dhcp excluded-address 10.50.1.193 10.50.1.198
+ip dhcp excluded-address 10.50.1.225 10.50.1.230
+ip dhcp excluded-address 10.50.2.1 10.50.2.6
+ip dhcp excluded-address 10.50.2.33 10.50.2.38
+!
+ip dhcp pool WIRELESS
+ network 10.50.0.0 255.255.255.0
+ default-router 10.50.0.1
+ dns-server 10.50.2.70
+ip dhcp pool COMP-SCI
+ network 10.50.1.0 255.255.255.192
+ default-router 10.50.1.1
+ dns-server 10.50.2.70
+ip dhcp pool ENGINEERING
+ network 10.50.1.64 255.255.255.192
+ default-router 10.50.1.65
+ dns-server 10.50.2.70
+ip dhcp pool BUSINESS
+ network 10.50.1.128 255.255.255.224
+ default-router 10.50.1.129
+ dns-server 10.50.2.70
+ip dhcp pool ADMIN
+ network 10.50.1.160 255.255.255.224
+ default-router 10.50.1.161
+ dns-server 10.50.2.70
+ip dhcp pool IT-SANDBOX
+ network 10.50.1.192 255.255.255.224
+ default-router 10.50.1.193
+ dns-server 10.50.2.70
+ip dhcp pool MATH-SCI
+ network 10.50.1.224 255.255.255.224
+ default-router 10.50.1.225
+ dns-server 10.50.2.70
+ip dhcp pool HUMANITIES
+ network 10.50.2.0 255.255.255.224
+ default-router 10.50.2.1
+ dns-server 10.50.2.70
+ip dhcp pool ARTS-COMM
+ network 10.50.2.32 255.255.255.224
+ default-router 10.50.2.33
+ dns-server 10.50.2.70
+!
+vlan 801
+ name TRANSIT-BLDGA
+vlan 802
+ name TRANSIT-BLDGB
+vlan 803
+ name TRANSIT-BLDGC
+vlan 900
+ name SERVERS
+vlan 910
+ name CAMPUS-WIRELESS
+vlan 999
+ name MANAGEMENT
+!
+interface FastEthernet0/1
+ description Trunk to BLDGA-DIST1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 801,910,999
+!
+interface FastEthernet0/2
+ description Trunk to BLDGB-DIST1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 802,910,999
+!
+interface FastEthernet0/3
+ description Trunk to BLDGC-DIST1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 803,910,999
+!
+interface FastEthernet0/10
+ description Trunk to SRV-SW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 900,999
+!
+interface FastEthernet0/20
+ description AP-OUTDOOR-01
+ switchport mode access
+ switchport access vlan 910
+!
+interface FastEthernet0/24
+ description Routed link to CAMPUS-FW1 inside
+ no switchport
+ ip address 10.50.2.137 255.255.255.252
+ no shutdown
+!
+interface Vlan801
+ ip address 10.50.2.141 255.255.255.252
+interface Vlan802
+ ip address 10.50.2.145 255.255.255.252
+interface Vlan803
+ ip address 10.50.2.149 255.255.255.252
+interface Vlan900
+ description Server gateway
+ ip address 10.50.2.65 255.255.255.224
+interface Vlan910
+ description Wireless gateway
+ ip address 10.50.0.1 255.255.255.0
+interface Vlan999
+ description Management gateway
+ ip address 10.50.2.97 255.255.255.224
+!
+router ospf 1
+ router-id 1.1.1.1
+ network 10.50.2.140 0.0.0.3 area 0
+ network 10.50.2.144 0.0.0.3 area 0
+ network 10.50.2.148 0.0.0.3 area 0
+ network 10.50.2.64 0.0.0.31 area 0
+ network 10.50.0.0 0.0.0.255 area 0
+ network 10.50.2.96 0.0.0.31 area 0
+ passive-interface default
+ no passive-interface Vlan801
+ no passive-interface Vlan802
+ no passive-interface Vlan803
+ default-information originate
+!
+ip route 0.0.0.0 0.0.0.0 10.50.2.138
+!
+access-list 10 remark VTY access: management VLAN and Administration only
+access-list 10 permit 10.50.2.96 0.0.0.31
+access-list 10 permit 10.50.1.160 0.0.0.31
+!
+line vty 0 15
+ access-class 10 in
+!
+end

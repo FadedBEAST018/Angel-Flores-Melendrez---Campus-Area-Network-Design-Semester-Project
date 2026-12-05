@@ -1,0 +1,35 @@
+! BLDGA-F2-SW2
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname BLDGA-F2-SW2
+!
+vlan 120
+ name BUSINESS
+vlan 130
+ name ADMIN
+vlan 999
+ name MANAGEMENT
+!
+interface range FastEthernet0/1 - 4
+ description Business offices 5-6 (workstation + printer)
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+!
+interface range FastEthernet0/5 - 18
+ description Administration offices 1-7 (workstation + printer)
+ switchport mode access
+ switchport access vlan 130
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description Uplink to BLDGA-DIST1
+ switchport mode trunk
+!
+interface Vlan999
+ ip address 10.50.2.104 255.255.255.224
+!
+ip default-gateway 10.50.2.97
+!
+end

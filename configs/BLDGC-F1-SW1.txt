@@ -1,0 +1,54 @@
+! BLDGC-F1-SW1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname BLDGC-F1-SW1
+!
+vlan 310
+ name HUMANITIES
+vlan 320
+ name ARTS-COMM
+vlan 910
+ name CAMPUS-WIRELESS
+vlan 999
+ name MANAGEMENT
+!
+interface FastEthernet0/1
+ description AP-C-F1-01
+ switchport mode access
+ switchport access vlan 910
+!
+interface range FastEthernet0/2 - 5
+ description Humanities classroom lecture PCs
+ switchport mode access
+ switchport access vlan 310
+ spanning-tree portfast
+!
+interface range FastEthernet0/6 - 9
+ description Arts and Communication classroom lecture PCs
+ switchport mode access
+ switchport access vlan 320
+ spanning-tree portfast
+!
+interface range FastEthernet0/10 - 13
+ description Humanities offices 1-2 (workstation + printer)
+ switchport mode access
+ switchport access vlan 310
+ spanning-tree portfast
+!
+interface range FastEthernet0/14 - 17
+ description Arts offices 1-2 (workstation + printer)
+ switchport mode access
+ switchport access vlan 320
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description Uplink to BLDGC-DIST1
+ switchport mode trunk
+!
+interface Vlan999
+ ip address 10.50.2.110 255.255.255.224
+!
+ip default-gateway 10.50.2.97
+!
+end

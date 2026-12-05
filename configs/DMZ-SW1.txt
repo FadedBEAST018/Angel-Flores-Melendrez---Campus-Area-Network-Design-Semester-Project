@@ -1,0 +1,12 @@
+! DMZ-SW1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname DMZ-SW1
+!
+! Fa0/1  WEB-DMZ1    10.50.2.130/29  gw 10.50.2.129
+! Fa0/2  PROXY-DMZ1  10.50.2.131/29  gw 10.50.2.129
+! Fa0/24 CAMPUS-FW1 Ethernet0/2 (dmz)
+! All ports in VLAN 1. This switch only exists on the firewall's DMZ interface.
+!
+end

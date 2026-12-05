@@ -1,0 +1,11 @@
+! IDS-IPS1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname IDS-IPS1
+!
+! Labeled stand-in for the hardware IDS/IPS. A 2960 placed inline between
+! ISP-RTR1 (Gi0/1) and CAMPUS-FW1 outside (Gi0/2). It forwards traffic in
+! VLAN 1 and does not inspect it. Packet Tracer has no IDS/IPS appliance.
+!
+end

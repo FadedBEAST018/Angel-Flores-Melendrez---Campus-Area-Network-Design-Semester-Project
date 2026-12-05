@@ -1,0 +1,62 @@
+! BLDGC-DIST1
+! Commands used to build this device in the Packet Tracer lab.
+! After testing, replace this file with the device's `show running-config` output.
+!
+hostname BLDGC-DIST1
+ip routing
+!
+vlan 310
+ name HUMANITIES
+vlan 320
+ name ARTS-COMM
+vlan 803
+ name TRANSIT-BLDGC
+vlan 910
+ name CAMPUS-WIRELESS
+vlan 999
+ name MANAGEMENT
+!
+interface FastEthernet0/24
+ description Trunk to CORE-SW1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 803,910,999
+!
+interface range FastEthernet0/1 - 2
+ description Trunks to floor switches
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 310,320,910,999
+!
+interface Vlan310
+ description HUMANITIES gateway
+ ip address 10.50.2.1 255.255.255.224
+ ip helper-address 10.50.2.149
+!
+interface Vlan320
+ description ARTS-COMM gateway
+ ip address 10.50.2.33 255.255.255.224
+ ip helper-address 10.50.2.149
+!
+interface Vlan803
+ ip address 10.50.2.150 255.255.255.252
+!
+interface Vlan999
+ ip address 10.50.2.109 255.255.255.224
+!
+router ospf 1
+ router-id 4.4.4.4
+ network 10.50.2.148 0.0.0.3 area 0
+ network 10.50.2.0 0.0.0.31 area 0
+ network 10.50.2.32 0.0.0.31 area 0
+ passive-interface default
+ no passive-interface Vlan803
+!
+access-list 10 remark VTY access: management VLAN and Administration only
+access-list 10 permit 10.50.2.96 0.0.0.31
+access-list 10 permit 10.50.1.160 0.0.0.31
+!
+line vty 0 15
+ access-class 10 in
+!
+end
